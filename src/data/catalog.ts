@@ -12,8 +12,7 @@ export type Product = {
 };
 
 export const whatsappNumbers = [
-  { label: '970 992 884', phone: '51970992884' },
-  { label: '903 429 860', phone: '51903429860' },
+  { label: '+51 970 992 884', phone: '51970992884' }
 ];
 
 export const whatsappLink = (message: string, phone = whatsappNumbers[0].phone) =>
@@ -111,7 +110,8 @@ export const products: Product[] = [
     brand: 'Kingdom',
     kind: 'Eau de Parfum',
     description: 'Fragancia majestuosa, sofisticada y duradera.',
-    price: 150,
+    price: 165,
+    previousPrice: 180,
     images: [image('catalogo/kingdom/kingdom imperial plaza.webp')],
     gender: 'Él',
   },
@@ -120,7 +120,8 @@ export const products: Product[] = [
     brand: 'Kingdom',
     kind: 'Eau de Parfum',
     description: 'Fragancia majestuosa, sofisticada y duradera.',
-    price: 150,
+    price: 165,
+    previousPrice: 180,
     images: [image('catalogo/kingdom/kingdom of king plaza.webp')],
     gender: 'Él',
   },
@@ -138,9 +139,22 @@ export const products: Product[] = [
     brand: 'Zakat',
     kind: 'Eau de Parfum',
     size: '100 ml',
-    description: 'Disponible en las versiones Sport, Ignite y Boost.',
+    description: 'Disponible en las versiones Ignite (Rosado) y Sport (Rojo).',
     price: 150,
-    images: [image('catalogo/turbo plaza.webp')],
+    images: [
+      image('catalogo/turbo/turbo rosado.webp'),
+      image('catalogo/turbo/turbo rojo.webp')
+    ],
+    gender: 'Ella',
+  },
+  {
+    name: 'Turbo Boost',
+    brand: 'Zakat',
+    kind: 'Eau de Parfum',
+    size: '100 ml',
+    description: 'Fragancia masculina fresca, herbal y amaderada.',
+    price: 150,
+    images: [image('catalogo/turbo/turbo azul.webp')],
     gender: 'Él',
   },
   {
