@@ -1,0 +1,67 @@
+---
+import { whatsappLink, whatsappNumbers } from '../data/catalog';
+import Whatsapp from './Whatsapp.astro';
+
+const orderLink = whatsappLink('Hola, quisiera hablar con un asesor de Maison Eduard.');
+---
+
+<footer class="site-footer" id="contacto">
+  <div class="footer-ornament" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+  <div class="site-footer__inner">
+    <div class="footer-grid">
+      <section class="footer-column footer-brand">
+        <div class="footer-brand__identity">
+          <a class="footer-brand__logo-link" href="/#inicio" aria-label="Maison Eduard, inicio">
+            <img class="footer-brand__logo" src="/eduard/logo.webp" alt="" width="58" height="58" loading="lazy" />
+          </a>
+          <a class="footer-brand__name" href="/#inicio">MAISON EDUARD</a>
+        </div>
+        <p class="footer-brand__tagline">Perfumes Árabes 100% Originales &amp; Sellados</p>
+        <p class="footer-brand__description">Fragancias exclusivas, aromas elegantes y perfumes que dejan huella.</p>
+        <ul class="footer-assurances">
+          <li>100% originales y sellados</li>
+          <li>Envíos a todo el Perú</li>
+          <li>Sede principal: Chincha Alta</li>
+          <li>Propietario: José Masco</li>
+        </ul>
+      </section>
+      <section class="footer-column">
+        <h2>UBICACIÓN Y HORARIOS</h2>
+        <span class="footer-heading-rule"></span>
+        <p><strong>Sede principal</strong><br />Chincha Alta, Ica · Perú</p>
+        <p class="footer-muted">Cerca a la Galería El Vegas</p>
+        <p><strong>Horarios de atención</strong><br />Todos los días · 9:00 a. m. – 6:00 p. m.</p>
+        <p class="footer-muted">Tienda virtual y envíos rápidos</p>
+      </section>
+      <nav class="footer-column" aria-label="Enlaces rápidos">
+        <h2>ENLACES RÁPIDOS</h2>
+        <span class="footer-heading-rule"></span>
+        <a href="/#inicio">Inicio</a>
+        <a href="/#catalogo">Catálogo de perfumes</a>
+        <a href="/#promociones">Promociones exclusivas</a>
+        <a href="/#resenas">Clientes satisfechos</a>
+        <a href="/#redes">Redes sociales</a>
+        <a href="/#contacto">Contacto y pedidos</a>
+      </nav>
+      <section class="footer-column">
+        <h2>CONTACTO DIRECTO</h2>
+        <span class="footer-heading-rule"></span>
+        <p class="footer-contact-label">WhatsApp pedidos</p>
+        <div class="footer-phone-list">
+          {whatsappNumbers.map(({ label, phone }) => (
+            <a href={'https://wa.me/' + phone} target="_blank" rel="noopener noreferrer">{label}</a>
+          ))}
+        </div>
+        <div class="footer-social-list">
+          <a href="https://www.instagram.com/eduardmaison/" target="_blank" rel="noopener noreferrer" title="Ir al Instagram de Maison Eduard"><img class="social-glyph" src="/redes/instagram.svg" alt="" width="16" height="16" />@eduardmaison</a>
+          <a href="https://www.tiktok.com/@eduarqmr5yw?_r=1&_t=ZS-9BUSyFTx4Ft" target="_blank" rel="noopener noreferrer" title="Ir al TikTok de Maison Eduard"><img class="social-glyph" src="/redes/tiktok.svg" alt="" width="16" height="16" />@eduarqmr5yw</a>
+        </div>
+        <a class="footer-advisor" href={orderLink} target="_blank" rel="noopener noreferrer"><Whatsapp /> HABLAR CON UN ASESOR</a>
+      </section>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Maison Eduard. Todos los derechos reservados. Perfumes árabes originales en Chincha Alta · Envíos a todo el Perú.</p>
+      <p><span>Propietario: José Masco</span><span>Cerca a Galería El Vegas</span><span>Compra segura</span></p>
+    </div>
+  </div>
+</footer>

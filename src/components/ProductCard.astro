@@ -1,0 +1,133 @@
+---
+import type { Product } from '../data/catalog';
+import { whatsappLink } from '../data/catalog';
+
+type Props = {
+  product: Product;
+  compact?: boolean;
+};
+
+const { product, compact = false } = Astro.props;
+const purchaseLink = whatsappLink('Hola, quisiera consultar por ' + product.name + '.');
+---
+
+<article class={compact ? 'product-card product-card--compact' : 'product-card'}>
+  <div class="product-gallery" data-product-gallery aria-label={'Imágenes de ' + product.name}>
+    <div class="product-gallery__viewport">
+      {product.images.length > 0 ? (
+        product.images.map((src, index) => (
+          <img
+            class:list={['product-gallery__image', { 'is-active': index === 0 }]}
+            src={src}
+            alt={product.name + (index === 0 ? '' : ' · imagen ' + (index + 1))}
+            loading="lazy"
+            decoding="async"
+            hidden={index !== 0}
+          />
+        ))
+      ) : (
+        <div class="product-gallery__placeholder" aria-label="Imagen del producto no disponible">
+          <img src="/eduard/logo.webp" alt="" loading="lazy" decoding="async" />
+          <span>{product.brand}</span>
+        </div>
+      )}
+    </div>
+    {product.images.length > 0 && (
+      <button
+        class="product-gallery__open"
+        type="button"
+        data-gallery-open
+        aria-haspopup="dialog"
+        aria-label={'Ampliar imagen de ' + product.name}
+      ></button>
+    )}
+    {product.previousPrice && <span class="product-gallery__badge">OFERTA</span>}
+    {product.images.length > 1 && (
+      <div class="product-gallery__controls">
+        <button class="gallery-arrow" type="button" data-gallery-prev aria-label={'Imagen anterior de ' + product.name}>‹</button>
+        <span class="gallery-count" data-gallery-count aria-live="polite">1 / {product.images.length}</span>
+        <button class="gallery-arrow" type="button" data-gallery-next aria-label={'Siguiente imagen de ' + product.name}>›</button>
+      </div>
+    )}
+  </div>
+
+  <div class="product-card__body">
+    <div class="product-card__heading">
+      <h3>{product.name}</h3>
+      <p class="product-card__subtitle">
+        {product.brand} · {product.kind}{product.size ? ' · ' + product.size : ''}
+      </p>
+    </div>
+    <p class="product-card__description">{product.description}</p>
+    <div class="product-card__price" aria-label={product.previousPrice ? 'Precio oferta' : product.price === undefined ? 'Precio por consultar' : 'Precio'}>
+      {product.previousPrice && <del>S/ {product.previousPrice.toFixed(2)}</del>}
+      <strong>{product.price === undefined ? 'Consultar precio' : 'S/ ' + product.price.toFixed(2)}</strong>
+    </div>
+    <div class="product-card__actions">
+      <a class="button button--small" href={purchaseLink} target="_blank" rel="noopener noreferrer" aria-label={'Consultar o comprar ' + product.name + ' por WhatsApp'}>COMPRAR</a>
+    </div>
+  </div>
+  {product.images.length > 0 && (
+    <dialog class:list={['image-modal', { 'image-modal--single': product.images.length === 1 }]} data-image-modal aria-label={'Galería de ' + product.name}>
+      <button class="image-modal__close" type="button" data-modal-close aria-label="Cerrar imagen ampliada">×</button>
+      <div class="image-modal__content">
+        {product.images.length > 1 && (
+          <button class="image-modal__arrow" type="button" data-modal-prev aria-label="Imagen anterior">‹</button>
+        )}
+        <img
+          class="image-modal__image"
+          src={product.images[0]}
+          alt={product.name}
+          data-modal-image
+          width="900"
+          height="1100"
+        />
+        {product.images.length > 1 && (
+          <button class="image-modal__arrow" type="button" data-modal-next aria-label="Siguiente imagen">›</button>
+        )}
+      </div>
+      <p class="image-modal__count" data-modal-count>1 / {product.images.length}</p>
+    </dialog>
+  )}
+</article>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-product-gallery]').forEach((gallery) => {
+    const images = Array.from(gallery.querySelectorAll<HTMLImageElement>('.product-gallery__image'));
+    if (!images.length) return;
+    let activeIndex = 0;
+    const count = gallery.querySelector<HTMLElement>('[data-gallery-count]');
+    const card = gallery.closest('.product-card');
+    const modal = card?.querySelector<HTMLDialogElement>('[data-image-modal]');
+    const modalImage = modal?.querySelector<HTMLImageElement>('[data-modal-image]');
+    const modalCount = modal?.querySelector<HTMLElement>('[data-modal-count]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const showImage = (nextIndex: number) => {
+      activeIndex = (nextIndex + images.length) % images.length;
+      images.forEach((image, index) => {
+        image.hidden = index !== activeIndex;
+        if (index === activeIndex && !reduceMotion) {
+          image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+        }
+      });
+      if (count) count.textContent = (activeIndex + 1) + ' / ' + images.length;
+      if (modalImage) {
+        modalImage.src = images[activeIndex].src;
+        modalImage.alt = images[activeIndex].alt;
+      }
+      if (modalCount) modalCount.textContent = (activeIndex + 1) + ' / ' + images.length;
+    };
+    gallery.querySelector<HTMLButtonElement>('[data-gallery-prev]')?.addEventListener('click', () => showImage(activeIndex - 1));
+    gallery.querySelector<HTMLButtonElement>('[data-gallery-next]')?.addEventListener('click', () => showImage(activeIndex + 1));
+    gallery.querySelector<HTMLButtonElement>('[data-gallery-open]')?.addEventListener('click', () => {
+      showImage(activeIndex);
+      modal?.showModal();
+    });
+    modal?.querySelector<HTMLButtonElement>('[data-modal-close]')?.addEventListener('click', () => modal.close());
+    modal?.querySelector<HTMLButtonElement>('[data-modal-prev]')?.addEventListener('click', () => showImage(activeIndex - 1));
+    modal?.querySelector<HTMLButtonElement>('[data-modal-next]')?.addEventListener('click', () => showImage(activeIndex + 1));
+    modal?.addEventListener('click', (event) => {
+      if (event.target === modal) modal.close();
+    });
+  });
+</script>

@@ -1,0 +1,81 @@
+---
+import '../../styles/global.css';
+import SiteHeader from '../../components/SiteHeader.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { products } from '../../data/catalog';
+
+const catalogSections = [
+  { title: 'PARA ELLA', items: products.filter((product) => product.gender === 'Ella') },
+  { title: 'PARA ÉL', items: products.filter((product) => product.gender === 'Él') },
+  {
+    title: 'UNISEX Y OTRAS FRAGANCIAS',
+    items: products.filter((product) => product.gender === 'Unisex' || !product.gender),
+  },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="description" content="Explora el catálogo completo de perfumes originales de Maison Eduard y consulta disponibilidad por WhatsApp." />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>Catálogo completo | Maison Eduard</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <SiteHeader />
+    <main id="contenido">
+      <section class="catalog-page content-section section-shell">
+        <a class="catalog-page__back" href="/#catalogo">← Volver a productos destacados</a>
+        <div class="section-heading">
+          <p class="eyebrow">MAISON EDUARD · CHINCHA ALTA</p>
+          <h1>CATÁLOGO COMPLETO</h1>
+          <p class="section-subtitle">Explora nuestras fragancias y consulta disponibilidad por WhatsApp.</p>
+        </div>
+        <div class="catalog-search" role="search">
+          <div class="catalog-search__field">
+            <span class="catalog-search__icon" aria-hidden="true"></span>
+            <input
+              id="catalog-search-input"
+              type="search"
+              aria-label="Buscar fragancias"
+              placeholder="Buscar por nombre, marca o aroma"
+              autocomplete="off"
+              aria-controls="catalog-results"
+              data-catalog-search
+            />
+          </div>
+        </div>
+        <div id="catalog-results">
+          {catalogSections.map((section) => (
+            <section class="catalog-category-section" data-catalog-category>
+              <h2 class="catalog-category-heading">{section.title}</h2>
+              <div class="complete-grid mobile-catalog-grid">
+                {section.items.map((product) => <ProductCard product={product} compact />)}
+              </div>
+            </section>
+          ))}
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+    <script>
+      const searchInput = document.querySelector<HTMLInputElement>('[data-catalog-search]');
+      const catalogCards = Array.from(document.querySelectorAll<HTMLElement>('.catalog-page .product-card'));
+      const normalizeCatalogText = (value: string) =>
+        value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+      searchInput?.addEventListener('input', () => {
+        const query = normalizeCatalogText(searchInput.value);
+        catalogCards.forEach((card) => {
+          const matches = !query || normalizeCatalogText(card.textContent || '').includes(query);
+          card.style.display = matches ? '' : 'none';
+        });
+      });
+    </script>
+  </body>
+</html>

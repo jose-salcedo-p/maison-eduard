@@ -1,16 +1,219 @@
 ---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import ProductCard from '../components/ProductCard.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Whatsapp from '../components/Whatsapp.astro';
+import { featuredProducts, whatsappLink } from '../data/catalog';
+
+const slides = [
+  {
+    eyebrow: 'MAISON EDUARD · PERFUMERES ÁRABES ORIGINALES',
+    title: 'FRAGANCIAS EXCLUSIVAS, AROMAS ELEGANTES Y PERFUMES QUE DEJAN HUELLA',
+    text: 'Descubre perfumes originales y sellados, seleccionados para acompañar cada momento con personalidad.',
+    image: '/eduard/hero/slide_1.webp',
+    imageAlt: 'Perfumes Pure Gold, Crystal Garnate y Asad Bourbon sobre fondo negro y dorado',
+  },
+  {
+    eyebrow: 'AROMAS QUE SE QUEDAN CONTIGO',
+    title: 'UNA ESENCIA PARA CADA FORMA DE SER',
+    text: 'Encuentra tu próxima fragancia favorita y consulta por atención personalizada en Chincha Alta.',
+    image: '/eduard/hero/slide_2.webp',
+    imageAlt: 'Perfumes Lamar Bombshell, Hawas Fire y Ghazal Ethereal sobre fondo negro y dorado',
+  },
+  {
+    eyebrow: 'TU PERFUME, TU MOMENTO',
+    title: 'DESCUBRE NUEVOS AROMAS CON CARÁCTER',
+    text: 'Explora fragancias árabes para ella, para él y opciones unisex. Enviamos a todo el Perú.',
+    image: '/eduard/hero/slide_3.webp',
+    imageAlt: 'Perfumes Kingdom Imperial, Kingdom of King y MandarinSky sobre fondo negro y dorado',
+  },
+];
+
+const heroOrderLink = whatsappLink('Hola, quiero ayuda para elegir un perfume.');
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="description" content="Perfumes árabes originales y sellados ubicados en Chincha Alta. Descubre Maison Eduard y recibe envíos a todo el Perú." />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <title>Maison Eduard | Perfumes Árabes en Chincha Alta</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <SiteHeader />
+    <main id="contenido">
+      <section class="hero-section" id="inicio" aria-label="Presentación de Maison Eduard">
+        <div class="hero-carousel" data-hero-carousel>
+          <div class="hero-carousel__slides">
+            {slides.map((slide, index) => (
+              <article class:list={['hero-slide', { 'is-active': index === 0 }]} data-hero-slide aria-hidden={index !== 0}>
+                <div class="hero-slide__copy">
+                  <p class="eyebrow">{slide.eyebrow}</p>
+                  {index === 0 ? <h1>{slide.title}</h1> : <h2>{slide.title}</h2>}
+                  <p class="hero-slide__description">{slide.text}</p>
+                  <p class="hero-slide__promise">Perfumes 100% originales y sellados · Envíos a todo el Perú</p>
+                  <a class="button hero-slide__button" href={heroOrderLink} target="_blank" rel="noopener noreferrer">
+                    <Whatsapp /> COMPRAR POR WHATSAPP
+                  </a>
+                </div>
+                <div class="hero-slide__visual">
+                  <img
+                    class="hero-slide__image"
+                    src={slide.image}
+                    alt={slide.imageAlt}
+                    width="1344"
+                    height="768"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    fetchpriority={index === 0 ? 'high' : 'auto'}
+                    decoding="async"
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+          <button class="hero-arrow hero-arrow--previous" type="button" data-hero-previous aria-label="Diapositiva anterior">‹</button>
+          <button class="hero-arrow hero-arrow--next" type="button" data-hero-next aria-label="Siguiente diapositiva">›</button>
+          <div class="hero-dots" role="group" aria-label="Seleccionar diapositiva">
+            {slides.map((slide, index) => (
+              <button class:list={['hero-dot', { 'is-active': index === 0 }]} type="button" data-hero-dot={index} aria-label={'Mostrar diapositiva ' + (index + 1)} aria-pressed={index === 0}></button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div class="location-strip">
+        <p>Nuestra tienda en Chincha Alta · Cerca a Galería El Vegas · Compra online o visítanos</p>
+      </div>
+
+      <section class="content-section section-shell promotions-section" id="promociones">
+        <div class="section-heading">
+          <p class="eyebrow">BENEFICIOS MAISON EDUARD</p>
+          <h2>PROMOCIONES EXCLUSIVAS</h2>
+        </div>
+        <div class="promotions-grid">
+          <article class="promotion-card promotion-card--spray">
+            <div class="promotion-card__copy">
+              <span class="promotion-card__eyebrow">PROMO BODY SPRAYS ZAKAT</span>
+              <h3>¡2 por S/ 80!</h3>
+              <p>1 por <strong>S/ 49.90</strong><br />Ahorra llevando 2 por <strong>S/ 80.00</strong></p>
+              <a class="button button--small" href={whatsappLink('Hola, quiero la promoción de Body Spray Zakat: 1 por S/ 49.90 o 2 por S/ 80.00.')} target="_blank" rel="noopener noreferrer">PEDIR PROMO POR WHATSAPP</a>
+            </div>
+            <button class="promotion-card__image" type="button" data-promotion-image-open aria-haspopup="dialog" aria-label="Ampliar imagen de la promoción Body Spray Zakat">
+              <img src="/eduard/ofertas/oferta%202%20body%20spray.webp" alt="Dos body sprays Zakat" width="300" height="400" loading="lazy" />
+            </button>
+          </article>
+          <article class="promotion-card promotion-card--referral">
+            <div class="promotion-card__copy">
+              <span class="promotion-card__eyebrow">COMPARTE LA EXPERIENCIA</span>
+              <h3>¡RECOMIENDA Y GANA!</h3>
+              <p>Por cada 10 clientes nuevos que realicen su compra, obtén <strong>30% de descuento</strong> en tu próxima compra.</p>
+              <a class="button button--small" href={whatsappLink('Hola, quiero conocer la promoción Recomienda y Gana de Maison Eduard.')} target="_blank" rel="noopener noreferrer">RECOMENDAR POR WHATSAPP</a>
+            </div>
+            <div class="referral-emblem" aria-hidden="true">
+              <span>✦</span>
+              <b>30%</b>
+              <small>PRÓXIMA<br />COMPRA</small>
+              <span>✦</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <dialog class="image-modal image-modal--single" data-promotion-image-modal aria-label="Imagen ampliada de la promoción Body Spray Zakat">
+        <button class="image-modal__close" type="button" data-promotion-image-close aria-label="Cerrar imagen ampliada">×</button>
+        <div class="image-modal__content">
+          <img class="image-modal__image" src="/eduard/ofertas/oferta%202%20body%20spray.webp" alt="Promoción de dos body sprays Zakat por S/ 80.00" width="900" height="1200" />
+        </div>
+      </dialog>
+
+      <section class="content-section section-shell catalog-section" id="catalogo">
+        <div class="section-heading section-heading--catalog">
+          <div>
+            <p class="eyebrow">SELECCIÓN MAISON EDUARD</p>
+            <h2>NUESTRO CATÁLOGO</h2>
+            <p class="section-subtitle">Fragancias de lujo, elegancia y distinción</p>
+          </div>
+          <span class="catalog-note">PRECIOS EN SOLES</span>
+        </div>
+        <div class="featured-grid mobile-catalog-grid">
+          {featuredProducts.map((product) => <ProductCard product={product} />)}
+        </div>
+        <div class="complete-catalog">
+          <a class="button complete-catalog__toggle" href="/pages/catalogo">VER CATÁLOGO COMPLETO <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="content-section section-shell reviews-section" id="resenas">
+        <div class="section-heading section-heading--reviews">
+          <div>
+            <p class="eyebrow">UNBOXING</p>
+            <h2>CLIENTES SATISFECHOS</h2>
+          </div>
+        </div>
+        <div class="review-videos">
+          <div class="review-video">
+            <iframe width="325" height="578" src="https://www.tiktok.com/player/v1/7721949751272295687?music_info=1&description=1&autoplay=0&muted=0&embed_from=embed_page" title="Reseña de Maison Eduard en TikTok 1" allow="accelerometer; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="review-video">
+            <iframe width="325" height="578" src="https://www.tiktok.com/player/v1/7719699348908543250?music_info=1&description=1&autoplay=0&muted=0&embed_from=embed_page" title="Reseña de Maison Eduard en TikTok 2" allow="accelerometer; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="review-video">
+            <iframe width="325" height="578" src="https://www.tiktok.com/player/v1/7708946766867008786?music_info=1&description=1&autoplay=0&muted=0&embed_from=embed_page" title="Reseña de Maison Eduard en TikTok 3" allow="accelerometer; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="social-section section-shell" id="redes">
+        <div class="social-section__heading">
+          <p class="eyebrow">ENCUENTRA TU PRÓXIMA FRAGANCIA</p>
+          <h2>SÍGUENOS EN NUESTRAS REDES</h2>
+        </div>
+        <div class="social-links">
+          <a href="https://www.instagram.com/eduardmaison/" target="_blank" rel="noopener noreferrer">
+            <img class="social-icon" src="/redes/instagram.svg" alt="" width="21" height="21" /><span>Instagram</span><span class="social-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.tiktok.com/@eduarqmr5yw?_r=1&_t=ZS-9BUSyFTx4Ft" target="_blank" rel="noopener noreferrer">
+            <img class="social-icon" src="/redes/tiktok.svg" alt="" width="21" height="21" /><span>TikTok</span><span class="social-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+    <script>
+      const heroCarousel = document.querySelector<HTMLElement>('[data-hero-carousel]');
+      if (heroCarousel) {
+        const heroSlides = Array.from(heroCarousel.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+        const heroDots = Array.from(heroCarousel.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
+        let activeHeroSlide = 0;
+        const showHeroSlide = (nextIndex: number) => {
+          activeHeroSlide = (nextIndex + heroSlides.length) % heroSlides.length;
+          heroSlides.forEach((slide, index) => {
+            const selected = index === activeHeroSlide;
+            slide.classList.toggle('is-active', selected);
+            slide.setAttribute('aria-hidden', String(!selected));
+          });
+          heroDots.forEach((dot, index) => {
+            const selected = index === activeHeroSlide;
+            dot.classList.toggle('is-active', selected);
+            dot.setAttribute('aria-pressed', String(selected));
+          });
+        };
+        heroCarousel.querySelector<HTMLButtonElement>('[data-hero-previous]')?.addEventListener('click', () => showHeroSlide(activeHeroSlide - 1));
+        heroCarousel.querySelector<HTMLButtonElement>('[data-hero-next]')?.addEventListener('click', () => showHeroSlide(activeHeroSlide + 1));
+        heroDots.forEach((dot) => dot.addEventListener('click', () => showHeroSlide(Number(dot.getAttribute('data-hero-dot')))));
+      }
+      const promotionImageOpen = document.querySelector<HTMLButtonElement>('[data-promotion-image-open]');
+      const promotionImageModal = document.querySelector<HTMLDialogElement>('[data-promotion-image-modal]');
+      promotionImageOpen?.addEventListener('click', () => promotionImageModal?.showModal());
+      promotionImageModal?.querySelector<HTMLButtonElement>('[data-promotion-image-close]')?.addEventListener('click', () => promotionImageModal.close());
+      promotionImageModal?.addEventListener('click', (event) => {
+        if (event.target === promotionImageModal) promotionImageModal.close();
+      });
+    </script>
+  </body>
 </html>
