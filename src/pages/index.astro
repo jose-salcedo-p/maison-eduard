@@ -76,8 +76,8 @@ const heroOrderLink = whatsappLink('Hola, quiero ayuda para elegir un perfume.')
               </article>
             ))}
           </div>
-          <button class="hero-arrow hero-arrow--previous" type="button" data-hero-previous aria-label="Diapositiva anterior">‹</button>
-          <button class="hero-arrow hero-arrow--next" type="button" data-hero-next aria-label="Siguiente diapositiva">›</button>
+          <button class="hero-arrow hero-arrow--previous" type="button" data-hero-previous aria-label="Diapositiva anterior"><span>‹</span></button>
+          <button class="hero-arrow hero-arrow--next" type="button" data-hero-next aria-label="Siguiente diapositiva"><span>›</span></button>
           <div class="hero-dots" role="group" aria-label="Seleccionar diapositiva">
             {slides.map((slide, index) => (
               <button class:list={['hero-dot', { 'is-active': index === 0 }]} type="button" data-hero-dot={index} aria-label={'Mostrar diapositiva ' + (index + 1)} aria-pressed={index === 0}></button>

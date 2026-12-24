@@ -471,16 +471,20 @@ button {
   object-position: center;
 }
 
+.hero-arrow span {
+  margin-top: -5px;
+}
+
 .hero-arrow {
   position: absolute;
   z-index: 3;
-  top: 50%;
-  bottom: auto;
+  top: 0;
+  bottom: 0;
   display: grid;
   width: 37px;
   height: 37px;
+  margin-block: auto;
   place-items: center;
-  transform: translateY(-50%);
   border: 1px solid rgb(212 175 54 / 48%);
   border-radius: 50%;
   background: rgb(5 5 5 / 78%);
