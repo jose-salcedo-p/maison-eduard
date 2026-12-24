@@ -3,6 +3,7 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import ProductCard from '../components/ProductCard.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import SeoHead from '../components/SeoHead.astro';
 import Whatsapp from '../components/Whatsapp.astro';
 import { featuredProducts, whatsappLink } from '../data/catalog';
 
@@ -39,9 +40,13 @@ const heroOrderLink = whatsappLink('Hola, quiero ayuda para elegir un perfume.')
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#050505" />
-    <meta name="description" content="Perfumes árabes originales y sellados ubicados en Chincha Alta. Descubre Maison Eduard y recibe envíos a todo el Perú." />
+    <SeoHead
+      title="Perfumería Árabe Original en Chincha Alta | Maison Eduard"
+      description="Encuentra perfumes árabes originales y sellados en Maison Eduard, perfumería en Chincha Alta. Compra por WhatsApp y recibe envíos a todo el Perú."
+      path="/"
+    />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <title>Maison Eduard | Perfumes Árabes Originales en Chincha Alta</title>
+    <meta name="google-site-verification" content="eMSV6ueAsKjiZyUk6pHiuylXHEbSYIjCPEuTsPcFhTQ" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>

@@ -3,6 +3,7 @@ import '../../styles/global.css';
 import SiteHeader from '../../components/SiteHeader.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import SeoHead from '../../components/SeoHead.astro';
 import { products } from '../../data/catalog';
 
 const catalogSections = [
@@ -21,9 +22,12 @@ const catalogSections = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#050505" />
-    <meta name="description" content="Explora el catálogo completo de perfumes originales de Maison Eduard y consulta disponibilidad por WhatsApp." />
+    <SeoHead
+      title="Catálogo de Perfumes Árabes Originales | Maison Eduard"
+      description="Explora perfumes árabes originales para ella, para él y unisex. Consulta precios y disponibilidad por WhatsApp en Maison Eduard, Chincha Alta. Envíos a todo el Perú."
+      path="/pages/catalogo"
+    />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <title>Catálogo completo | Maison Eduard</title>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
