@@ -194,6 +194,18 @@ export const products: Product[] = [
     gender: 'Él',
   },
   {
+    name: 'Khamrah',
+    brand: 'Lattafa',
+    kind: 'Eau de Parfum',
+    size: '100 ml',
+    description: 'Una fragancia envolvente con carácter y elegancia.',
+    price: 169,
+    previousPrice: 180,
+    images: [
+      image('catalogo/khamrah.webp')
+    ]
+  },
+  {
     name: 'Asad Bourbon',
     brand: 'Lattafa',
     kind: 'Eau de Parfum',
