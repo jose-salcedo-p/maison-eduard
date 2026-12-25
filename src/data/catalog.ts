@@ -221,7 +221,7 @@ export const products: Product[] = [
     kind: 'Eau de Parfum',
     size: '100 ml',
     description: 'Perfume fresco, dulce y acuático (con manzana, ciruela y cítricos), potencia y versatilidad para el día a día o climas cálidos.',
-    price: 160,
+    price: 170,
     images: [image('catalogo/hawas/hawas ice.webp')],
     gender: 'Él',
   },
