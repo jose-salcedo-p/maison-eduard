@@ -61,7 +61,7 @@ const descriptionId = 'descripcion-' + product.name.normalize('NFD').replace(/[\
     </div>
     <div class="product-card__description-wrap" data-product-description>
       <p class="product-card__description" id={descriptionId}>{product.description}</p>
-      <a class="product-card__more" href={'#' + descriptionId} data-description-toggle aria-controls={descriptionId} aria-expanded="false" hidden>ver más</a>
+      <a class="product-card__more" href={'#' + descriptionId} data-description-toggle aria-controls={descriptionId} aria-expanded="false" hidden>Ver más</a>
     </div>
     <div class="product-card__price" aria-label={product.previousPrice ? 'Precio oferta' : product.price === undefined ? 'Precio por consultar' : 'Precio'}>
       {product.previousPrice && <del>S/ {product.previousPrice.toFixed(2)}</del>}
@@ -120,7 +120,7 @@ const descriptionId = 'descripcion-' + product.name.normalize('NFD').replace(/[\
       const expanded = toggle.getAttribute('aria-expanded') === 'true';
       description.classList.toggle('is-clamped', expanded);
       toggle.setAttribute('aria-expanded', String(!expanded));
-      toggle.textContent = expanded ? 'ver más' : 'ver menos';
+      toggle.textContent = expanded ? 'Ver más' : 'Ver menos';
       if (expanded) updateToggle();
     });
   });
