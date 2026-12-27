@@ -1,7 +1,8 @@
 export const localSearchTerms = [
   'maison eduard',
-  'jose masco',
-  'masco',
+  'eduardo',
+  'eduardo rojas',
+  'rojas',
   'perfumes arabes chincha',
   'perfumes arabes chincha alta',
   'perfumeria arabe chincha',
