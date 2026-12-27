@@ -1,0 +1,46 @@
+---
+import '../../styles/global.css';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SeoHead from '../../components/SeoHead.astro';
+import CustomerVideos from '../../components/CustomerVideos.astro';
+import CustomerPhotos from '../../components/CustomerPhotos.astro';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050505" />
+    <SeoHead
+      title="Clientes Satisfechos | Maison Eduard"
+      description="Conoce las fotos y videos de clientes de Maison Eduard, nuestra perfumería árabe en Chincha Alta."
+      path="/page/clientes-satisfechos"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <SiteHeader />
+    <main id="contenido">
+      <div class="customer-page content-section section-shell">
+        <a class="customer-page__back" href="/#resenas">← Volver a la portada</a>
+        <div class="section-heading">
+          <p class="eyebrow">MAISON EDUARD</p>
+          <h1>CLIENTES SATISFECHOS</h1>
+          <p class="section-subtitle">Fotos y videos compartidos por nuestros clientes.</p>
+        </div>
+        <section class="customer-page__section" aria-labelledby="customer-videos-title">
+          <h2 class="customer-gallery-heading" id="customer-videos-title">VIDEOS DE TIKTOK</h2>
+          <CustomerVideos />
+        </section>
+        <section class="customer-page__section" aria-labelledby="customer-photos-title">
+          <h2 class="customer-gallery-heading" id="customer-photos-title">FOTOS Y MENSAJES</h2>
+          <CustomerPhotos />
+        </section>
+      </div>
+    </main>
+    <SiteFooter />
+  </body>
+</html>

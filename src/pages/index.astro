@@ -4,8 +4,11 @@ import SiteHeader from '../components/SiteHeader.astro';
 import ProductCard from '../components/ProductCard.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SeoHead from '../components/SeoHead.astro';
+import CustomerVideos from '../components/CustomerVideos.astro';
+import CustomerPhotos from '../components/CustomerPhotos.astro';
 import Whatsapp from '../components/Whatsapp.astro';
 import { featuredProducts, whatsappLink } from '../data/catalog';
+import { localSearchTerms } from '../data/seo';
 
 const slides = [
   {
@@ -41,9 +44,10 @@ const heroOrderLink = whatsappLink('Hola, quiero ayuda para elegir un perfume.')
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#050505" />
     <SeoHead
-      title="Perfumería Árabe Original en Chincha Alta | Maison Eduard"
-      description="Encuentra perfumes árabes originales y sellados en Maison Eduard, perfumería en Chincha Alta. Compra por WhatsApp y recibe envíos a todo el Perú."
+      title="Perfumes Árabes en Chincha Alta | Maison Eduard"
+      description="Maison Eduard, perfumería de José Masco en Chincha Alta, Ica. Encuentra perfumes árabes originales para ella, él y unisex, con envíos a todo el Perú y compras por WhatsApp."
       path="/"
+      keywords={localSearchTerms}
     />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <meta name="google-site-verification" content="eMSV6ueAsKjiZyUk6pHiuylXHEbSYIjCPEuTsPcFhTQ" />
@@ -153,6 +157,19 @@ const heroOrderLink = whatsappLink('Hola, quiero ayuda para elegir un perfume.')
         </div>
       </section>
 
+      <section class="content-section section-shell local-about" id="maison-eduard">
+        <div class="local-about__content">
+          <p class="eyebrow">MAISON EDUARD · CHINCHA, ICA</p>
+          <h2>Perfumes árabes en Chincha Alta</h2>
+          <p>Maison Eduard es una perfumería en Chincha Alta, Ica, cerca de la Galería El Vegas. La tienda está a cargo de José Masco y ofrece perfumes árabes originales y sellados.</p>
+          <p>En el catálogo encontrarás fragancias para mujer, hombre y opciones unisex. Puedes consultar precios por WhatsApp y solicitar envíos a todo el Perú.</p>
+          <div class="local-about__links">
+            <a href="/pages/catalogo">Explorar el catálogo de perfumes</a>
+            <a href="/#contacto">Consultar ubicación y horarios</a>
+          </div>
+        </div>
+      </section>
+
       <section class="content-section section-shell reviews-section" id="resenas">
         <div class="section-heading section-heading--reviews">
           <div>
@@ -160,16 +177,13 @@ const heroOrderLink = whatsappLink('Hola, quiero ayuda para elegir un perfume.')
             <h2>CLIENTES SATISFECHOS</h2>
           </div>
         </div>
-        <div class="review-videos">
-          <div class="review-video">
-            <iframe width="325" height="578" src="https://www.tiktok.com/player/v1/7721949751272295687?music_info=1&description=1&autoplay=0&muted=0&embed_from=embed_page" title="Reseña de Maison Eduard en TikTok 1" allow="accelerometer; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <div class="review-video">
-            <iframe width="325" height="578" src="https://www.tiktok.com/player/v1/7719699348908543250?music_info=1&description=1&autoplay=0&muted=0&embed_from=embed_page" title="Reseña de Maison Eduard en TikTok 2" allow="accelerometer; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <div class="review-video">
-            <iframe width="325" height="578" src="https://www.tiktok.com/player/v1/7708946766867008786?music_info=1&description=1&autoplay=0&muted=0&embed_from=embed_page" title="Reseña de Maison Eduard en TikTok 3" allow="accelerometer; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-          </div>
+        <CustomerVideos />
+        <div class="customer-gallery-preview">
+          <h3 class="customer-gallery-heading">FOTOS DE CLIENTES</h3>
+          <CustomerPhotos limit={4} />
+        </div>
+        <div class="complete-catalog">
+          <a class="button complete-catalog__toggle" href="/page/clientes-satisfechos">VER CLIENTES COMPLETOS <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 

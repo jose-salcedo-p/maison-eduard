@@ -5,6 +5,7 @@ import ProductCard from '../../components/ProductCard.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import SeoHead from '../../components/SeoHead.astro';
 import { products } from '../../data/catalog';
+import { localSearchTerms } from '../../data/seo';
 
 const catalogSections = [
   { title: 'PARA ELLA', items: products.filter((product) => product.gender === 'Ella') },
@@ -23,9 +24,10 @@ const catalogSections = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#050505" />
     <SeoHead
-      title="Catálogo de Perfumes Árabes Originales | Maison Eduard"
-      description="Explora perfumes árabes originales para ella, para él y unisex. Consulta precios y disponibilidad por WhatsApp en Maison Eduard, Chincha Alta. Envíos a todo el Perú."
+      title="Catálogo de Perfumes Árabes en Chincha Alta | Maison Eduard"
+      description="Explora perfumes árabes originales para mujer, hombre y unisex en Maison Eduard, Chincha Alta. Consulta precios por WhatsApp y envíos a todo el Perú."
       path="/pages/catalogo"
+      keywords={localSearchTerms}
     />
     <link rel="icon" href="/favicon.ico" sizes="any" />
   </head>
@@ -37,8 +39,8 @@ const catalogSections = [
         <a class="catalog-page__back" href="/#catalogo">← Volver a productos destacados</a>
         <div class="section-heading">
           <p class="eyebrow">MAISON EDUARD · CHINCHA ALTA</p>
-          <h1>CATÁLOGO COMPLETO</h1>
-          <p class="section-subtitle">Explora nuestras fragancias y consulta disponibilidad por WhatsApp.</p>
+          <h1>CATÁLOGO DE PERFUMES ÁRABES</h1>
+          <p class="section-subtitle">Explora perfumes para mujer, hombre y opciones unisex en Maison Eduard, Chincha Alta. Consulta disponibilidad por WhatsApp.</p>
         </div>
         <div class="catalog-search" role="search">
           <div class="catalog-search__field">

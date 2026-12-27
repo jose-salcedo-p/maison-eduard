@@ -9,6 +9,7 @@ type Props = {
 
 const { product, compact = false } = Astro.props;
 const purchaseLink = whatsappLink('Hola, quisiera consultar por ' + product.name + '.');
+const descriptionId = 'descripcion-' + product.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 
 <article class={compact ? 'product-card product-card--compact' : 'product-card'}>
@@ -58,7 +59,10 @@ const purchaseLink = whatsappLink('Hola, quisiera consultar por ' + product.name
         {product.brand} · {product.kind}{product.size ? ' · ' + product.size : ''}
       </p>
     </div>
-    <p class="product-card__description">{product.description}</p>
+    <div class="product-card__description-wrap" data-product-description>
+      <p class="product-card__description" id={descriptionId}>{product.description}</p>
+      <a class="product-card__more" href={'#' + descriptionId} data-description-toggle aria-controls={descriptionId} aria-expanded="false" hidden>ver más</a>
+    </div>
     <div class="product-card__price" aria-label={product.previousPrice ? 'Precio oferta' : product.price === undefined ? 'Precio por consultar' : 'Precio'}>
       {product.previousPrice && <del>S/ {product.previousPrice.toFixed(2)}</del>}
       <strong>{product.price === undefined ? 'Consultar precio' : 'S/ ' + product.price.toFixed(2)}</strong>
@@ -92,6 +96,35 @@ const purchaseLink = whatsappLink('Hola, quisiera consultar por ' + product.name
 </article>
 
 <script>
+  document.querySelectorAll<HTMLElement>('[data-product-description]').forEach((container) => {
+    const description = container.querySelector<HTMLElement>('.product-card__description');
+    const toggle = container.querySelector<HTMLAnchorElement>('[data-description-toggle]');
+    if (!description || !toggle) return;
+
+    description.classList.add('is-clamped');
+    const updateToggle = () => {
+      if (toggle.getAttribute('aria-expanded') === 'true') return;
+      toggle.hidden = description.scrollHeight <= description.clientHeight + 1;
+    };
+
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(updateToggle).observe(description);
+    } else {
+      window.addEventListener('resize', updateToggle);
+    }
+    document.fonts.ready.then(updateToggle);
+    updateToggle();
+
+    toggle.addEventListener('click', (event) => {
+      event.preventDefault();
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      description.classList.toggle('is-clamped', expanded);
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      toggle.textContent = expanded ? 'ver más' : 'ver menos';
+      if (expanded) updateToggle();
+    });
+  });
+
   document.querySelectorAll<HTMLElement>('[data-product-gallery]').forEach((gallery) => {
     const images = Array.from(gallery.querySelectorAll<HTMLImageElement>('.product-gallery__image'));
     if (!images.length) return;

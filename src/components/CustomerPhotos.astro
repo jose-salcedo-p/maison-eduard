@@ -1,0 +1,70 @@
+---
+interface Props {
+  limit?: number;
+}
+
+const { limit } = Astro.props;
+const files: string[] = [
+  '1.webp', '2.webp', '3.webp', '4.webp', '5.webp',
+  '6.webp', '7.webp', '8.webp', '9.webp', '10.webp',
+  '11.webp', '12.webp', '13.webp', '14.webp', '15.webp',
+  '16.webp', '17.webp', '18.webp', '19.webp', '20.webp',
+];
+const photos = files.slice(0, limit ?? files.length).map((file, index) => ({
+  src: '/eduard/clientes/' + encodeURIComponent(file),
+  alt: 'Imagen de cliente de Maison Eduard ' + (index + 1),
+}));
+---
+
+<div class:list={['customer-photos', { 'customer-photos--full': limit === undefined }]} data-customer-photos>
+  {photos.map((photo) => (
+    <a class="customer-photo" href={photo.src} target="_blank" rel="noopener" data-customer-photo aria-label={'Ampliar ' + photo.alt.toLowerCase()}>
+      <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+    </a>
+  ))}
+  <dialog class="image-modal" data-customer-photo-modal aria-label="Galería de clientes">
+    <button class="image-modal__close" type="button" data-customer-photo-close aria-label="Cerrar galería">×</button>
+    <div class="image-modal__content">
+      <button class="image-modal__arrow" type="button" data-customer-photo-prev aria-label="Imagen anterior">‹</button>
+      <img class="image-modal__image" data-customer-photo-image alt="" />
+      <button class="image-modal__arrow" type="button" data-customer-photo-next aria-label="Imagen siguiente">›</button>
+    </div>
+    <p class="image-modal__count" data-customer-photo-count aria-live="polite"></p>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-customer-photos]').forEach((gallery) => {
+    const links = Array.from(gallery.querySelectorAll<HTMLAnchorElement>('[data-customer-photo]'));
+    const modal = gallery.querySelector<HTMLDialogElement>('[data-customer-photo-modal]');
+    const image = modal?.querySelector<HTMLImageElement>('[data-customer-photo-image]');
+    const count = modal?.querySelector<HTMLElement>('[data-customer-photo-count]');
+    if (!modal || !image || !links.length || typeof modal.showModal !== 'function') return;
+    let activeIndex = 0;
+
+    const showPhoto = (index: number) => {
+      activeIndex = (index + links.length) % links.length;
+      image.src = links[activeIndex].href;
+      image.alt = links[activeIndex].querySelector('img')?.alt ?? '';
+      if (count) count.textContent = (activeIndex + 1) + ' / ' + links.length;
+    };
+
+    links.forEach((link, index) => link.addEventListener('click', (event) => {
+      event.preventDefault();
+      showPhoto(index);
+      modal.showModal();
+    }));
+    modal.querySelector('[data-customer-photo-close]')?.addEventListener('click', () => modal.close());
+    modal.querySelector('[data-customer-photo-prev]')?.addEventListener('click', () => showPhoto(activeIndex - 1));
+    modal.querySelector('[data-customer-photo-next]')?.addEventListener('click', () => showPhoto(activeIndex + 1));
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) modal.close();
+    });
+    modal.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showPhoto(activeIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+  });
+</script>

@@ -1,0 +1,19 @@
+---
+const videoIds = ['7721949751272295687', '7719699348908543250', '7708946766867008786'];
+---
+
+<div class="review-videos">
+  {videoIds.map((id, index) => (
+    <div class="review-video">
+      <iframe
+        width="325"
+        height="578"
+        src={'https://www.tiktok.com/player/v1/' + id + '?music_info=1&description=1&autoplay=0&muted=0&embed_from=embed_page'}
+        title={'Reseña de Maison Eduard en TikTok ' + (index + 1)}
+        allow="accelerometer; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </div>
+  ))}
+</div>
